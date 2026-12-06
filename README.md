@@ -1,1 +1,3 @@
-# holbertonschool-low_level_programming
+# C - Hash tables
+
+Implementation of a hash table using chaining in C.
