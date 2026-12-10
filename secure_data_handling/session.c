@@ -2,19 +2,21 @@
 #include <string.h>
 #include "session.h"
 
-static char *dup_str(const char *src)
+static char *dup_id(const char *id)
 {
         size_t len;
-        char *dst;
+        char *copy;
 
-        if (!src)
+        if (!id)
                 return NULL;
-        len = strlen(src) + 1;
-        dst = (char *)malloc(len);
-        if (!dst)
+
+        len = strlen(id) + 1;
+        copy = (char *)malloc(len);
+        if (!copy)
                 return NULL;
-        memcpy(dst, src, len);
-        return dst;
+
+        memcpy(copy, id, len);
+        return copy;
 }
 
 session_t *session_create(const char *id, unsigned int uid, const unsigned char *data, size_t data_len)
@@ -24,26 +26,25 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
         if (!id)
                 return NULL;
 
+        if (data_len > 0 && !data)
+                return NULL;
+
         s = (session_t *)malloc(sizeof(*s));
         if (!s)
                 return NULL;
 
-        s->id = dup_str(id);
+        s->id = NULL;
+        s->uid = uid;
+        s->data = NULL;
+        s->data_len = 0;
+
+        s->id = dup_id(id);
         if (!s->id) {
                 free(s);
                 return NULL;
         }
 
-        s->uid = uid;
-        s->data = NULL;
-        s->data_len = 0;
-
         if (data_len > 0) {
-                if (!data) {
-                        free(s->id);
-                        free(s);
-                        return NULL;
-                }
                 s->data = (unsigned char *)malloc(data_len);
                 if (!s->data) {
                         free(s->id);
