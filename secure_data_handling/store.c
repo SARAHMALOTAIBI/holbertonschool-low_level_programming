@@ -31,15 +31,24 @@ int store_add(store_t *st, session_t *s)
 {
         node_t *node;
 
-        if (!st || !s || !s->id)
+        if (!s)
                 return 0;
 
-        if (find_node_by_id(st, s->id) != NULL)
+        if (!st || !s->id) {
+                session_destroy(s);
                 return 0;
+        }
+
+        if (find_node_by_id(st, s->id) != NULL) {
+                session_destroy(s);
+                return 0;
+        }
 
         node = (node_t *)malloc(sizeof(*node));
-        if (!node)
+        if (!node) {
+                session_destroy(s);
                 return 0;
+        }
 
         node->sess = s;
         node->next = st->head;
