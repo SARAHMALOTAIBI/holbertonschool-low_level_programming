@@ -1,4 +1,5 @@
 #include "main.h"
+#include <stddef.h>
 
 /**
  * _str_len - computes the length of a string recursively
@@ -6,7 +7,7 @@
  *
  * Return: length of s
  */
-static int _str_len(char *s)
+int _str_len(char *s)
 {
 	if (*s == '\0')
 		return (0);
@@ -22,7 +23,7 @@ static int _str_len(char *s)
  *
  * Return: 1 if palindrome, 0 otherwise
  */
-static int _check_pal(char *s, int start, int end)
+int _check_pal(char *s, int start, int end)
 {
 	if (start >= end)
 		return (1);
@@ -41,11 +42,8 @@ static int _check_pal(char *s, int start, int end)
  */
 int is_palindrome(char *s)
 {
-	int len;
-
 	if (s == NULL || *s == '\0')
 		return (1);
 
-	len = _str_len(s);
-	return (_check_pal(s, 0, len - 1));
+	return (_check_pal(s, 0, _str_len(s) - 1));
 }
