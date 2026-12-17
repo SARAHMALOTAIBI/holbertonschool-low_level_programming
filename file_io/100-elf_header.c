@@ -79,39 +79,11 @@ return (res);
 }
 
 /**
-* print_ident - prints magic, class, data, version, OS/ABI, and ABI version
+* print_osabi - prints the OS/ABI and ABI version fields
 * @e_ident: ELF identification array
 */
-static void print_ident(const unsigned char *e_ident)
+static void print_osabi(const unsigned char *e_ident)
 {
-int i;
-
-printf("  Magic:  ");
-for (i = 0; i < EI_NIDENT; i++)
-printf(" %02x", e_ident[i]);
-printf("\n  Class:                             ");
-if (e_ident[EI_CLASS] == ELFCLASSNONE)
-printf("none\n");
-else if (e_ident[EI_CLASS] == ELFCLASS32)
-printf("ELF32\n");
-else if (e_ident[EI_CLASS] == ELFCLASS64)
-printf("ELF64\n");
-else
-printf("<unknown: %x>\n", e_ident[EI_CLASS]);
-printf("  Data:                              ");
-if (e_ident[EI_DATA] == ELFDATANONE)
-printf("none\n");
-else if (e_ident[EI_DATA] == ELFDATA2LSB)
-printf("2's complement, little endian\n");
-else if (e_ident[EI_DATA] == ELFDATA2MSB)
-printf("2's complement, big endian\n");
-else
-printf("<unknown: %x>\n", e_ident[EI_DATA]);
-printf("  Version:                           ");
-if (e_ident[EI_VERSION] == EV_CURRENT)
-printf("1 (current)\n");
-else
-printf("%d\n", e_ident[EI_VERSION]);
 printf("  OS/ABI:                            ");
 switch (e_ident[EI_OSABI])
 {
@@ -151,6 +123,43 @@ break;
 }
 printf("  ABI Version:                       %d\n",
 e_ident[EI_ABIVERSION]);
+}
+
+/**
+* print_ident - prints magic, class, data, version, OS/ABI, and ABI version
+* @e_ident: ELF identification array
+*/
+static void print_ident(const unsigned char *e_ident)
+{
+int i;
+
+printf("  Magic:  ");
+for (i = 0; i < EI_NIDENT; i++)
+printf(" %02x", e_ident[i]);
+printf("\n  Class:                             ");
+if (e_ident[EI_CLASS] == ELFCLASSNONE)
+printf("none\n");
+else if (e_ident[EI_CLASS] == ELFCLASS32)
+printf("ELF32\n");
+else if (e_ident[EI_CLASS] == ELFCLASS64)
+printf("ELF64\n");
+else
+printf("<unknown: %x>\n", e_ident[EI_CLASS]);
+printf("  Data:                              ");
+if (e_ident[EI_DATA] == ELFDATANONE)
+printf("none\n");
+else if (e_ident[EI_DATA] == ELFDATA2LSB)
+printf("2's complement, little endian\n");
+else if (e_ident[EI_DATA] == ELFDATA2MSB)
+printf("2's complement, big endian\n");
+else
+printf("<unknown: %x>\n", e_ident[EI_DATA]);
+printf("  Version:                           ");
+if (e_ident[EI_VERSION] == EV_CURRENT)
+printf("1 (current)\n");
+else
+printf("%d\n", e_ident[EI_VERSION]);
+print_osabi(e_ident);
 }
 
 /**
