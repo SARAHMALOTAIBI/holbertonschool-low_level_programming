@@ -1,4 +1,3 @@
-#include <arpa/inet.h>
 #include <elf.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -16,6 +15,23 @@ if (fd >= 0)
 close(fd);
 dprintf(STDERR_FILENO, "Error: %s\n", msg);
 exit(98);
+}
+
+/**
+* host_is_big_endian - checks whether the host system is big-endian
+*
+* Return: 1 if big-endian, 0 if little-endian
+*/
+static int host_is_big_endian(void)
+{
+union
+{
+uint32_t u32;
+unsigned char bytes[4];
+} test;
+
+test.u32 = 1;
+return (test.bytes[0] == 0);
 }
 
 /**
@@ -176,7 +192,7 @@ break;
 static void print_type(uint16_t e_type, unsigned char data)
 {
 int is_be = (data == ELFDATA2MSB);
-int is_host_be = (htonl(1) == 1);
+int is_host_be = host_is_big_endian();
 uint16_t val = (is_be != is_host_be) ? swap16(e_type) : e_type;
 
 printf("  Type:                              ");
@@ -212,7 +228,7 @@ break;
 static void print_entry(uint64_t entry, int is_32, unsigned char data)
 {
 int is_be = (data == ELFDATA2MSB);
-int is_host_be = (htonl(1) == 1);
+int is_host_be = host_is_big_endian();
 
 printf("  Entry point address:               ");
 if (is_32)
